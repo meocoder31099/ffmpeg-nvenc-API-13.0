@@ -57,10 +57,8 @@ jobs:
             # 1. Chèn patch runtime NVENC
             sed -i '/prepare() {/a \  patch -Np1 -d ffmpeg -i "$startdir/nvenc-runtime-api.patch"' PKGBUILD
 
-            # 1.5. Vá lỗi biên dịch với vulkan-headers 1.4.370 (tạo script riêng để không bị nuốt ngoặc kép)
-            cat << 'EOF' > fix-vulkan.sh
-            sed -i 's/VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME/"VK_KHR_portability_subset"/' ffmpeg/libavutil/hwcontext_vulkan.c
-            EOF
+            # 1.5. Vá lỗi biên dịch với vulkan-headers 1.4.370
+            echo 'sed -i "s/VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME/\"VK_KHR_portability_subset\"/" ffmpeg/libavutil/hwcontext_vulkan.c' > fix-vulkan.sh
             sed -i '/prepare() {/a \  bash "$startdir/fix-vulkan.sh"' PKGBUILD
 
             # 2. Tắt AMF (tránh lỗi configure: amf requested but not found)
